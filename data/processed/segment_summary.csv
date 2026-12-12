@@ -1,0 +1,7 @@
+segment,customer_count,avg_recency_days,avg_frequency,total_revenue,churn_rate_pct
+Champions,302,28.6,6.46,14168682.46,0.0
+At Risk,303,316.5,5.36,12024595.04,100.0
+Loyal Customers,284,71.0,4.86,9842016.42,33.8
+Hibernating,418,244.0,2.43,7501175.25,91.63
+Potential Loyalists,175,35.4,2.65,3282425.75,0.0
+No Purchase,18,483.2,0.0,0.0,100.0
