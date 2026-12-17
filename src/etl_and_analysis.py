@@ -55,7 +55,6 @@ def compute_rfm(customers: pd.DataFrame, delivered_orders: pd.DataFrame) -> pd.D
     ).astype(int)
     rfm["is_churned"] = (rfm["recency_days"] > CHURN_THRESHOLD_DAYS).astype(int)
 
-    # Quantile-based R, F, M scores (1..5)
     active = rfm[rfm["frequency"] > 0].copy()
     active["r_score"] = pd.qcut(active["recency_days"].rank(method="first"), 5, labels=[5, 4, 3, 2, 1]).astype(int)
     active["f_score"] = pd.qcut(active["frequency"].rank(method="first"), 5, labels=[1, 2, 3, 4, 5]).astype(int)
@@ -188,14 +187,12 @@ def run_pipeline() -> dict[str, object]:
     segment_summary["avg_frequency"] = segment_summary["avg_frequency"].round(2)
     segment_summary["total_revenue"] = segment_summary["total_revenue"].round(2)
 
-    # Save Power BI ready processed tables
     customers.to_csv(proc_dir / "dim_customers.csv", index=False)
     orders.to_csv(proc_dir / "fact_orders.csv", index=False)
     rfm.to_csv(proc_dir / "customer_rfm_churn.csv", index=False)
     cohort.to_csv(proc_dir / "cohort_retention.csv")
     segment_summary.to_csv(proc_dir / "segment_summary.csv", index=False)
 
-    # Export multi-sheet Excel KPI report
     excel_path = reports_dir / "ecommerce_churn_report.xlsx"
     overall_kpis = pd.DataFrame([
         {"metric": "Total Customers", "value": len(customers)},

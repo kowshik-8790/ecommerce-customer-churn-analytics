@@ -28,7 +28,6 @@ def generate_datasets(seed: int = 42, n_customers: int = 1500, n_orders: int = 7
         "age_group": rng.choice(["18-24", "25-34", "35-44", "45+"], size=n_customers, p=[0.22, 0.42, 0.24, 0.12]),
     })
 
-    # Introduce realistic missing region values and duplicate rows
     missing_idx = rng.choice(n_customers, size=25, replace=False)
     customers.loc[missing_idx, "region"] = np.nan
     customers = pd.concat([customers, customers.iloc[:12]], ignore_index=True)
@@ -42,7 +41,6 @@ def generate_datasets(seed: int = 42, n_customers: int = 1500, n_orders: int = 7
     for cid in chosen_custs:
         start = cust_signup_map[cid]
         max_days = max(1, (ref_end - start).days)
-        # Skew some customers to stop ordering early (churn behavior)
         if hash(cid) % 4 == 0:
             max_days = max(1, min(max_days, 180))
         order_dates.append(start + pd.Timedelta(days=int(rng.integers(0, max_days))))
@@ -74,7 +72,6 @@ def generate_datasets(seed: int = 42, n_customers: int = 1500, n_orders: int = 7
         "order_status": order_status,
     })
 
-    # Inject realistic anomalies: negative prices, null discounts, and duplicate order IDs
     orders.loc[rng.choice(n_orders, size=15, replace=False), "unit_price"] = -199.0
     orders.loc[rng.choice(n_orders, size=20, replace=False), "discount_pct"] = np.nan
     orders = pd.concat([orders, orders.iloc[:18]], ignore_index=True)

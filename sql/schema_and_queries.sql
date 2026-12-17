@@ -1,5 +1,3 @@
--- Schema & Analytical SQL Queries (MySQL / SQLite Compatible)
-
 CREATE TABLE IF NOT EXISTS customers (
     customer_id VARCHAR(20) PRIMARY KEY,
     signup_date DATE NOT NULL,
@@ -23,7 +21,6 @@ CREATE TABLE IF NOT EXISTS orders (
     FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
 );
 
--- 1. Monthly Revenue & Repeat Customer Rate
 WITH monthly_orders AS (
     SELECT
         SUBSTR(order_date, 1, 7) AS order_month,
@@ -43,7 +40,6 @@ FROM monthly_orders
 GROUP BY order_month
 ORDER BY order_month;
 
--- 2. Top Acquisition Channels by Customer Lifetime Value (CLV)
 SELECT
     c.acquisition_channel,
     COUNT(DISTINCT c.customer_id) AS customers_acquired,
@@ -55,7 +51,6 @@ WHERE o.order_status = 'Delivered'
 GROUP BY c.acquisition_channel
 ORDER BY avg_clv DESC;
 
--- 3. High-Value At-Risk Customers (No purchase in > 90 days)
 WITH customer_activity AS (
     SELECT
         customer_id,
